@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.maidenhead_wear"
+    namespace = "gay.config.maidenhead_wear"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -15,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.maidenhead_wear"
+        applicationId = "gay.config.maidenhead_wear"
         minSdk = 30
         targetSdk = 36
         versionCode = flutter.versionCode
