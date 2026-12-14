@@ -1,7 +1,7 @@
 import 'package:geolocator/geolocator.dart';
 import 'package:maidenhead_wear/maidenhead.dart';
 
-Future<void> getLocator() async {
+Future<String> getLocator() async {
   bool enabled = await Geolocator.isLocationServiceEnabled();
   if (!enabled) {
     throw Exception('Location service is not enabled');
@@ -12,7 +12,8 @@ Future<void> getLocator() async {
     permission = await Geolocator.requestPermission();
   }
 
-  if(permission == LocationPermission.denied || permission == LocationPermission.deniedForever) {
+  if (permission == LocationPermission.denied ||
+      permission == LocationPermission.deniedForever) {
     throw Exception('Location permission is not granted');
   }
 
@@ -20,8 +21,8 @@ Future<void> getLocator() async {
     locationSettings: const LocationSettings(
       accuracy: LocationAccuracy.high,
       timeLimit: Duration(seconds: 20),
-    )
+    ),
   );
 
-  final locator = getMaidenheadSquareNumber(qth.latitude, qth.longitude);
+  return getMaidenheadSquareNumber(qth.latitude, qth.longitude);
 }
